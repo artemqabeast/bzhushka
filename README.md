@@ -58,4 +58,9 @@ flowchart LR
 
 - Оценка по фото и расчёт нормы примерные и не заменяют совет врача.
 - Это независимый проект, не связанный с Anthropic. Используйте Claude по [правилам Anthropic](https://code.claude.com/docs/en/legal-and-compliance).
-- Лицензия [MIT](LICENSE).
+- Лицензия [MIT](LICENSE), кроме материалов ниже.
+
+## Чужие материалы
+
+- Фото блюда на скриншоте: [Chicken And Broccoli @ Bamboo Asian Cuisine](https://commons.wikimedia.org/wiki/File:Chicken_And_Broccoli_@_Bamboo_Asian_Cuisine.jpg), автор Discover Lehigh Valley, PA, лицензия [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Фото уменьшено и вставлено в экран приложения.
+- Иконка шестерёнки: [Lucide](https://lucide.dev), [лицензия ISC](LICENSE-lucide.txt).
