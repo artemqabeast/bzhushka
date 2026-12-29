@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/icon.png">
+<title>БЖУшка – подключить iPhone</title>
+<script defer src="/connect.js"></script>
+</head><body>
+<main id="connect">
+<header><h1><img src="/icon.png" alt="">БЖУшка</h1><a href="/">Открыть дневник</a></header>
+<section class="panel">
+<h2>Подключить iPhone</h2>
+<p id="info">Подключите iPhone к домашнему Wi-Fi и наведите камеру на QR-код.</p>
+<div id="phone" hidden>
+<div id="qr"></div>
+<p>Или откройте в Safari<br><strong id="address"></strong><br>и введите одноразовый код</p>
+<strong id="code"></strong>
+<p id="expiry"></p>
+<button id="renew" class="secondary">Обновить код</button>
+<p>В Safari нажмите «Поделиться» → «На экран „Домой“» → «Добавить». Если появится пункт «Открыть как веб-приложение», включите его.</p>
+</div>
+</section>
+<p id="help">Окно можно закрыть. Сервер продолжит работу до выключения ПК. Для повторного запуска откройте Start.cmd в папке БЖУшки.</p>
+<button class="link" id="revoke">Отключить все телефоны</button>
+<button class="link" id="stop">Остановить БЖУшку</button>
+</main></body></html>

@@ -1,0 +1,6 @@
+data/
+фото/
+*.sqlite*
+work/api-test-*/
+work/*.jpg
+*.log

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru" class="diary-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101211">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="БЖУшка">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<title>БЖУшка – дневник питания</title>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><h1><img src="/icon.png" alt="">БЖУшка</h1>
+<div class="row" id="tools" hidden>
+<button class="round" data-icon="calendar" id="history" aria-label="История"></button>
+<button class="round" data-icon="gear" id="settings" aria-label="Настройки"></button>
+</div>
+</header>
+<main id="scrollArea" tabindex="0" aria-label="Дневник питания">
+<section id="pair" class="panel" hidden>
+<h2>Подключить iPhone</h2>
+<p>На компьютере откройте «Подключить iPhone». Введите шесть цифр под QR-кодом.</p>
+<form id="login"><label>Код с компьютера<input required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" id="pin" placeholder="000000"></label>
+<p role="alert" class="error"></p>
+<button class="primary">Подключиться</button></form>
+</section>
+<section id="loading"><p role="status">Открываю дневник…</p><button class="secondary" id="retry" hidden>Повторить</button></section>
+<section id="diary" hidden>
+<div class="date-nav"><button id="prev" data-icon="back" aria-label="Предыдущий день"></button><button id="date"></button><button id="next" data-icon="next" aria-label="Следующий день"></button></div>
+<nav id="week" class="grid" aria-label="Неделя"></nav>
+<div class="progress">
+  <div class="circle">
+    <svg viewBox="0 0 260 260" aria-hidden="true">
+      <g id="ticks"></g>
+      <circle class="track" cx="130" cy="130" r="105"/>
+      <circle class="fill" id="arc" cx="130" cy="130" r="105" transform="rotate(-90 130 130)" pathLength="100" stroke-dasharray="0 100"/>
+    </svg>
+    <div class="center">
+      <span data-icon="flame" class="heat"></span>
+      <strong id="left"></strong>
+      <span id="caption"></span>
+      <button id="set" class="link">Задать цель</button>
+    </div>
+  </div>
+  <div id="eaten">Съедено <b id="sum"></b> <span id="target"></span></div>
+  <div class="cards">
+  <div id="dayMacros" class="macros" role="group" aria-label="Примерные БЖУ за день"></div>
+  <div id="water" class="macros" role="group" aria-label="Вода за день">
+    <button class="round" id="waterMinus" data-icon="minus" aria-label="Убрать 250 мл воды"></button>
+    <div aria-live="polite" aria-atomic="true"><span><i data-icon="drop"></i>Вода</span><b id="waterSum"></b><small id="waterGoal"></small></div>
+    <button class="round" id="waterPlus" data-icon="plus" aria-label="Добавить 250 мл воды"></button>
+    <i id="waterFill"></i>
+  </div>
+  </div>
+  <p id="coverage"></p>
+</div>
+<div class="actions">
+  <button class="primary" id="shoot" data-icon="camera">Сделать фото</button>
+  <button class="secondary" id="album" aria-label="Выбрать фото из галереи" data-icon="album"></button>
+</div>
+<input type="file" id="cam" capture="environment" accept="image/*" hidden>
+<input type="file" id="gallery" accept="image/*" hidden>
+<div class="row between meals-head"><h2>Приёмы пищи</h2><button class="link" id="manual" data-icon="plus">Вручную</button></div>
+<div id="list"></div>
+</section>
+</main>
+<dialog id="goalDialog" aria-labelledby="goalTitle">
+<form id="goalForm">
+<div class="row between"><h2 id="goalTitle">Настройки</h2><button type="button" class="round close" data-icon="x" aria-label="Закрыть"></button></div>
+<div class="about">
+<label>Возраст<input id="age" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+<label>Рост, см<input id="height" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+<label>Вес, кг<input id="weight" inputmode="decimal" maxlength="5" autocomplete="off"></label>
+<label>Пол<select id="sex"><option value="">Выберите</option><option value="m">Мужской</option><option value="f">Женский</option></select></label>
+<label>Цель<select id="aim"><option value="">Выберите</option><option value="lose">Похудеть</option><option value="keep">Держать вес</option><option value="gain">Набрать</option></select></label>
+<label>Активность<select id="activity"><option value="">Выберите</option><option value="low">Почти весь день сижу</option><option value="light">1–3 тренировки в неделю</option><option value="medium">3–5 тренировок в неделю</option><option value="high">Нагрузка каждый день</option></select></label>
+</div>
+<button type="button" class="secondary" id="calc" data-icon="spark">Рассчитать норму</button>
+<h3>Норма на день</h3>
+<label>Калории, ккал<input id="goal" inputmode="numeric" required pattern="[0-9]{1,5}" maxlength="5" placeholder="Введите число" autocomplete="off"></label>
+<div class="macroInputs">
+<label>Белки, г<input id="goalProtein" inputmode="decimal" maxlength="6" placeholder="–" autocomplete="off"></label>
+<label>Жиры, г<input id="goalFat" inputmode="decimal" maxlength="6" placeholder="–" autocomplete="off"></label>
+<label>Углеводы, г<input id="goalCarbs" inputmode="decimal" maxlength="6" placeholder="–" autocomplete="off"></label>
+</div>
+<label>Вода, мл<input id="goalWater" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+<label class="row between toggle">Напоминать пить воду<input type="checkbox" id="remind"></label>
+<div id="remindOptions" hidden>
+<div class="macroInputs">
+<label>С<input type="time" id="remindFrom"></label>
+<label>До<input type="time" id="remindTo"></label>
+<label>Если не пил<select id="remindPause"><option value="60">1 час</option><option value="90">1,5 часа</option><option value="120">2 часа</option><option value="180">3 часа</option></select></label>
+</div>
+<button type="button" class="link" id="remindTest">Прислать пробное уведомление</button>
+</div>
+<p id="goalHelp" role="status"></p><p role="alert" class="error"></p>
+<button class="primary" id="goalSave">Сохранить</button>
+</form>
+</dialog>
+<dialog id="drinkDialog" aria-labelledby="drinkTitle">
+<span data-icon="drop" class="drop"></span>
+<h2 id="drinkTitle">Выпили воды?</h2>
+<p id="drinkSum"></p>
+<button class="primary" id="drinkYes">Да, 250 мл</button>
+<button class="secondary close">Не сейчас</button>
+</dialog>
+<dialog id="calDialog" aria-labelledby="calTitle">
+<div class="row between"><h2 id="calTitle">История</h2><button class="round close" data-icon="x" aria-label="Закрыть"></button></div>
+<div class="date-nav"><button id="prevMonth" data-icon="back" aria-label="Предыдущий месяц"></button><strong id="month"></strong><button id="nextMonth" data-icon="next" aria-label="Следующий месяц"></button></div>
+<div id="calendar" class="grid"></div>
+<p class="legend"><span>✓ В пределах цели</span><span>↑ Выше цели</span></p>
+<button class="secondary" id="today">К сегодняшнему дню</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+<form id="mealForm">
+<div class="row between"><h2 id="editorTitle">Приём пищи</h2><button type="button" class="round close" data-icon="x" aria-label="Закрыть"></button></div>
+<div id="withPhoto" hidden>
+  <img id="preview" alt="Фото блюда">
+  <p id="analysis" role="status"></p>
+  <div id="pendingMacros" class="macros" hidden aria-hidden="true"></div>
+  <button type="button" class="link" id="cancelEstimate" hidden>Ввести вручную</button>
+  <div id="quick" hidden aria-live="polite">
+    <h3 id="dishName"></h3>
+    <strong id="dishTotal"></strong>
+    <div id="dishMacros" class="macros" role="group" aria-label="Примерные БЖУ за порцию"></div>
+    <button type="button" class="link" data-icon="pen" id="adjust">Уточнить порцию</button>
+  </div>
+</div>
+<div id="editFields">
+<label>Название<input id="name" required maxlength="100" placeholder="Название блюда"></label>
+<div class="portion">
+<label>Количество<input id="quantity" inputmode="decimal" maxlength="11" placeholder="200" autocomplete="off"></label>
+<label>Ед.<select id="unit" aria-label="Единица измерения"><option>г</option><option>мл</option><option>шт</option></select></label>
+<label><span id="basis">Ккал на 100 г</span><input id="density" inputmode="decimal" maxlength="11" placeholder="0" autocomplete="off"></label>
+</div>
+<div class="row between total">
+<label>Итого, ккал<input id="kcal" inputmode="numeric" required pattern="[0-9]{1,5}" maxlength="5" placeholder="0"></label>
+<button type="button" id="direct" class="link">Только ккал</button>
+<span id="portionStatus" aria-live="polite"></span>
+</div>
+<details id="macroEditor">
+  <summary>БЖУ за порцию, г</summary>
+  <div class="macroInputs">
+    <label>Белки<input id="protein" maxlength="9" inputmode="decimal" placeholder="–"></label>
+    <label>Жиры<input id="fat" maxlength="9" inputmode="decimal" placeholder="–"></label>
+    <label>Углеводы<input id="carbs" maxlength="9" inputmode="decimal" placeholder="–"></label>
+  </div>
+</details>
+<div id="extra" hidden>
+<details id="more"><summary>Исходная оценка по фото</summary>
+  <p id="details"></p>
+  <label>Уточнение для Claude<input id="note" maxlength="240" placeholder="Например, рис без масла"></label>
+  <button type="button" class="secondary" id="estimate" data-icon="spark">Пересчитать по фото</button>
+</details>
+</div>
+<div class="row fields timing">
+<label>Дата<input type="date" id="day" min="2000-01-01" required></label>
+<label>Время<input type="time" id="time" required></label>
+</div>
+</div>
+<p role="alert" class="error"></p>
+<button class="primary" id="save">Сохранить</button>
+<button type="button" id="remove">Удалить запись</button>
+</form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
+
